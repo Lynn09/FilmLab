@@ -5,13 +5,6 @@ import CoreImage
 import FilmLabCore
 import UIKit
 
-struct Look: Identifiable {
-    let id: UUID
-    let name: String
-    let cube: CubeLUT
-    init(name: String, cube: CubeLUT) { id = UUID(); self.name = name; self.cube = cube }
-}
-
 final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBufferDelegate, AVCapturePhotoCaptureDelegate, @unchecked Sendable {
     static let framing = FilmFraming.portrait
     @Published var preview: UIImage?

@@ -10,7 +10,7 @@ struct CameraZoomDial: View {
     @State private var sliding = false
     @State private var selectionPulse = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    private let gold = Color(red: 0.92, green: 0.73, blue: 0.43)
+    private let accent = FilmLabDesign.Palette.cameraAccent
 
     private struct Stop: Identifiable {
         let title: String
@@ -60,7 +60,7 @@ struct CameraZoomDial: View {
                 .accessibilityAction { expanded = true }
                 .accessibilityHidden(presented)
         }
-        .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: presented)
+        .animation(reduceMotion ? nil : FilmLabDesign.Motion.control, value: presented)
         .sensoryFeedback(.selection, trigger: selectionPulse)
     }
 
@@ -71,15 +71,15 @@ struct CameraZoomDial: View {
                     Capsule().fill(.white.opacity(0.65)).frame(width: 1.3, height: height)
                 }
             }
-            Text(readout).font(.system(size: 13, weight: .semibold, design: .monospaced))
+            Text(readout).font(FilmLabDesign.Typography.dialReadout)
             Image(systemName: "chevron.up").font(.system(size: 9, weight: .semibold))
                 .foregroundStyle(.white.opacity(0.72))
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(FilmLabDesign.Palette.cameraText)
         .padding(.horizontal, 13)
-        .frame(height: 44)
-        .background(.black.opacity(0.75), in: Capsule())
-        .overlay { Capsule().strokeBorder(.white.opacity(0.2)).allowsHitTesting(false) }
+        .frame(height: FilmLabDesign.Control.minimumTarget)
+        .background(FilmLabDesign.Palette.finderOverlay, in: Capsule())
+        .overlay { Capsule().strokeBorder(FilmLabDesign.Palette.cameraOutline).allowsHitTesting(false) }
         .contentShape(Rectangle())
     }
 
@@ -92,15 +92,15 @@ struct CameraZoomDial: View {
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.78))
                     .frame(maxWidth: .infinity)
-                    .frame(height: 44)
+                    .frame(height: FilmLabDesign.Control.minimumTarget)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("收起焦段拨盘")
             .overlay(alignment: .trailing) {
                 if showValue {
-                    Text(readout).font(.caption2.monospacedDigit().weight(.semibold))
-                        .foregroundStyle(gold)
+                    Text(readout).font(FilmLabDesign.Typography.readout)
+                        .foregroundStyle(accent)
                         .padding(.trailing, 10)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
@@ -116,12 +116,12 @@ struct CameraZoomDial: View {
                         expanded = false
                     } label: {
                         Text(stop.title)
-                            .font(.system(size: 13, weight: .semibold, design: .monospaced))
-                            .foregroundStyle(selected ? gold : .white.opacity(stop.factor == nil ? 0.4 : 1))
+                            .font(FilmLabDesign.Typography.dialReadout)
+                            .foregroundStyle(selected ? accent : FilmLabDesign.Palette.cameraText.opacity(stop.factor == nil ? 0.4 : 1))
                             .frame(maxWidth: .infinity)
-                            .frame(height: 44)
+                            .frame(height: FilmLabDesign.Control.minimumTarget)
                             .background {
-                                if selected { Capsule().fill(gold.opacity(0.20)).padding(5) }
+                                if selected { Capsule().fill(FilmLabDesign.Palette.selectedFill).padding(5) }
                             }
                             .contentShape(Rectangle())
                     }
@@ -135,8 +135,12 @@ struct CameraZoomDial: View {
         }
         .padding(.horizontal, 10)
         .frame(width: 274)
-        .background(.black.opacity(0.88), in: RoundedRectangle(cornerRadius: 20))
-        .overlay { RoundedRectangle(cornerRadius: 20).strokeBorder(.white.opacity(0.2)).allowsHitTesting(false) }
+        .background(FilmLabDesign.Palette.finderOverlay, in: RoundedRectangle(cornerRadius: FilmLabDesign.Control.panelRadius))
+        .overlay {
+            RoundedRectangle(cornerRadius: FilmLabDesign.Control.panelRadius)
+                .strokeBorder(FilmLabDesign.Palette.cameraOutline)
+                .allowsHitTesting(false)
+        }
         .accessibilityHidden(holding && !expanded)
     }
 
@@ -152,7 +156,7 @@ struct CameraZoomDial: View {
                 }
                 let x = 2 + width * log2(zoom) / log2(FocalZoom.range.upperBound)
                 ctx.fill(Path(roundedRect: CGRect(x: x - 1, y: 0, width: 2, height: size.height), cornerRadius: 1),
-                         with: .color(gold))
+                         with: .color(accent))
             }
             .frame(height: 17)
             .frame(maxHeight: .infinity)
@@ -163,7 +167,7 @@ struct CameraZoomDial: View {
                 zoom = pow(FocalZoom.range.upperBound, percent)
             }.onEnded { _ in sliding = false })
         }
-        .frame(height: 44)
+        .frame(height: FilmLabDesign.Control.minimumTarget)
         .padding(.horizontal, 7)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("连续变焦")

@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		03C9BD93A65D8F1D2C0897FE /* FilmAlbum.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F0D3BC3C1E2DE81BD58C4F3 /* FilmAlbum.swift */; };
 		04128A75C96DB64165823AF0 /* C200.cube in Resources */ = {isa = PBXBuildFile; fileRef = 679DEF34F6713EC44106D4CC /* C200.cube */; };
+		073607CE78F25B285E8927AB /* FilmLabDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1762F86326B082151CEDAEE /* FilmLabDesign.swift */; };
 		1343544DA797E21D599D9463 /* Gold 200__print_-1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = E0FAEA236F0ABF5A04F2BFCE /* Gold 200__print_-1.0.cube */; };
 		1F64896923D878E1895C8B9F /* Ektar 100__print_-0.5.cube in Resources */ = {isa = PBXBuildFile; fileRef = 8D31372ECAD80F2B5F8F74E5 /* Ektar 100__print_-0.5.cube */; };
 		20004A0D72046F39B48502D5 /* Pro 400H__print_-1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = C41B801300F59C08312CEFBB /* Pro 400H__print_-1.0.cube */; };
@@ -46,6 +47,7 @@
 		C066190F16AFDD6A9A2A6B56 /* CameraModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37F8F61B377005C0986D50C1 /* CameraModel.swift */; };
 		C2B78CF9A725E9B2A96BDF82 /* Pro 400H__print_+0.5.cube in Resources */ = {isa = PBXBuildFile; fileRef = 3C082FECFF315AA798966E9F /* Pro 400H__print_+0.5.cube */; };
 		C9CDCE9CD6690825E6A84200 /* Gold 200.cube in Resources */ = {isa = PBXBuildFile; fileRef = ABC395ECCA5F14F7E63B1DB0 /* Gold 200.cube */; };
+		CFCD691BD1F6B6B9D81D0D09 /* FilmLookLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 850AC3E7AEF11F0B076043C7 /* FilmLookLibrary.swift */; };
 		E129D269A64BC39ED109DF1F /* Ektar 100__print_-1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = D8C2297CC2B398EB28E56AEE /* Ektar 100__print_-1.0.cube */; };
 		ECEFF2E8588D7DF8D0DABE4A /* Vision3 500T__print_-1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = 148517E1346FFDD89B0B9F51 /* Vision3 500T__print_-1.0.cube */; };
 		ED455264EAFD319A8E4275D6 /* Ektar 100.cube in Resources */ = {isa = PBXBuildFile; fileRef = 6D6D17020E63A52624A72615 /* Ektar 100.cube */; };
@@ -84,6 +86,7 @@
 		7CBD92C46277396C9746F153 /* C200__print_+0.5.cube */ = {isa = PBXFileReference; path = "C200__print_+0.5.cube"; sourceTree = "<group>"; };
 		7F0D3BC3C1E2DE81BD58C4F3 /* FilmAlbum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilmAlbum.swift; sourceTree = "<group>"; };
 		80CF231054C0997110CFD2A2 /* ZoomableFilmTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomableFilmTable.swift; sourceTree = "<group>"; };
+		850AC3E7AEF11F0B076043C7 /* FilmLookLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilmLookLibrary.swift; sourceTree = "<group>"; };
 		86D2755AA7E711BB99FFE757 /* Ektar 100__print_+0.5.cube */ = {isa = PBXFileReference; path = "Ektar 100__print_+0.5.cube"; sourceTree = "<group>"; };
 		8D31372ECAD80F2B5F8F74E5 /* Ektar 100__print_-0.5.cube */ = {isa = PBXFileReference; path = "Ektar 100__print_-0.5.cube"; sourceTree = "<group>"; };
 		8D5B67D3FC5CCD8D018B904F /* SPEKTRAFILM_LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = SPEKTRAFILM_LICENSE.txt; sourceTree = "<group>"; };
@@ -95,6 +98,7 @@
 		A2BC31AA4486878123DAA774 /* PrintPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintPreview.swift; sourceTree = "<group>"; };
 		ABC395ECCA5F14F7E63B1DB0 /* Gold 200.cube */ = {isa = PBXFileReference; path = "Gold 200.cube"; sourceTree = "<group>"; };
 		AC8B954F0C38D3B6504265C1 /* FilmLab */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FilmLab; path = ..; sourceTree = SOURCE_ROOT; };
+		B1762F86326B082151CEDAEE /* FilmLabDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilmLabDesign.swift; sourceTree = "<group>"; };
 		B9C74C804D82047B2CF863FC /* CHANGELOG.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CHANGELOG.txt; sourceTree = "<group>"; };
 		BC2DA0B6C866AA69F30D5362 /* ContactSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactSheet.swift; sourceTree = "<group>"; };
 		C41B801300F59C08312CEFBB /* Pro 400H__print_-1.0.cube */ = {isa = PBXFileReference; path = "Pro 400H__print_-1.0.cube"; sourceTree = "<group>"; };
@@ -142,8 +146,10 @@
 				BC2DA0B6C866AA69F30D5362 /* ContactSheet.swift */,
 				7F0D3BC3C1E2DE81BD58C4F3 /* FilmAlbum.swift */,
 				D8BFAEEB9ABEDB7EEA15D2BF /* FilmLabCameraApp.swift */,
+				850AC3E7AEF11F0B076043C7 /* FilmLookLibrary.swift */,
 				A2BC31AA4486878123DAA774 /* PrintPreview.swift */,
 				80CF231054C0997110CFD2A2 /* ZoomableFilmTable.swift */,
+				F4FE2D3C8A098856E21EDC45 /* Design */,
 				65FE64FA092B3E45FBD560BB /* Resources */,
 			);
 			path = FilmLabCamera;
@@ -214,6 +220,14 @@
 				7965C2E5AC0215FC83A27FA2 /* FilmLabCameraUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		F4FE2D3C8A098856E21EDC45 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				B1762F86326B082151CEDAEE /* FilmLabDesign.swift */,
+			);
+			path = Design;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -361,6 +375,8 @@
 				31A65636164C10D79DE3C5D7 /* ContactSheet.swift in Sources */,
 				03C9BD93A65D8F1D2C0897FE /* FilmAlbum.swift in Sources */,
 				BCAA9BD8807C4AFE61FDE05B /* FilmLabCameraApp.swift in Sources */,
+				073607CE78F25B285E8927AB /* FilmLabDesign.swift in Sources */,
+				CFCD691BD1F6B6B9D81D0D09 /* FilmLookLibrary.swift in Sources */,
 				4B6C3BB32B0A0D0E0434F791 /* PrintPreview.swift in Sources */,
 				20620A328C856F59142A4974 /* ZoomableFilmTable.swift in Sources */,
 			);

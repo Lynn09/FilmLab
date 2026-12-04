@@ -3,8 +3,6 @@ import ImageIO
 import SwiftUI
 import FilmLabCore
 
-let lightTableSurface = Color(red: 0.85, green: 0.86, blue: 0.83)
-
 struct AlbumButton: View {
     @ObservedObject var album: FilmAlbum
     let action: () -> Void
@@ -12,7 +10,7 @@ struct AlbumButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: "film").font(.title2)
-                .frame(width: 54, height: 54)
+                .frame(width: FilmLabDesign.Control.modeDiameter, height: FilmLabDesign.Control.modeDiameter)
         }
         .accessibilityLabel("观片台")
         .accessibilityValue("\(album.photos.count) 张")
@@ -54,8 +52,8 @@ private struct TableLayout {
         var startsRoll: Bool { indices.endIndex == strip.indices.endIndex }
     }
 
-    static let margin: CGFloat = 16
-    static let endPadding: CGFloat = 8
+    static let margin = FilmLabDesign.Spacing.screenInset
+    static let endPadding = FilmLabDesign.Spacing.inline
     let size: CGSize
     let rows: [Row]
 
@@ -77,7 +75,7 @@ private struct TableLayout {
             }
             for end in stride(from: strip.indices.count, to: 0, by: -rowCapacity) {
                 let start = max(0, end - rowCapacity)
-                let gap: CGFloat = rows.isEmpty ? 0 : (end == strip.indices.count ? 40 : 12)
+                let gap: CGFloat = rows.isEmpty ? 0 : (end == strip.indices.count ? FilmLabDesign.Spacing.rollGap : FilmLabDesign.Spacing.group)
                 top += gap
                 rows.append(Row(strip: strip, indices: strip.indices[start..<end],
                                 gap: gap, top: top, scale: scale))
@@ -119,7 +117,7 @@ struct AlbumLightTable: View {
                 ContentUnavailableView("还没有胶片", systemImage: "film",
                                        description: Text("拍下的成片会出现在观片台。"))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .foregroundStyle(.black.opacity(0.7))
+                    .foregroundStyle(FilmLabDesign.Palette.tableSecondary)
             } else {
                 let photos = orderedPhotos
                 let layout = TableLayout(strips: TableStrip.make(photos), viewport: viewport.size,
@@ -144,20 +142,21 @@ struct AlbumLightTable: View {
         }
         .allowsHitTesting(selectedID == nil)
         .accessibilityHidden(selectedID != nil)
-        .background(lightTableSurface.ignoresSafeArea())
+        .background(FilmLabDesign.Palette.lightTable.ignoresSafeArea())
         .overlay(alignment: .topLeading) {
             if selectedID == nil {
                 GeometryReader { surface in
                     let origin = surface.frame(in: .named("camera-stage")).origin
+                    let radius = FilmLabDesign.Control.modeDiameter / 2
                     Button(action: close) {
                         Image(systemName: "camera").font(.title2)
-                        .frame(width: 54, height: 54)
-                        .foregroundStyle(.black.opacity(0.8))
-                        .background(.thinMaterial, in: Circle())
+                            .frame(width: FilmLabDesign.Control.modeDiameter, height: FilmLabDesign.Control.modeDiameter)
+                            .foregroundStyle(FilmLabDesign.Palette.tableText)
+                            .background(FilmLabDesign.Palette.tableControl, in: Circle())
                     }
                     .accessibilityLabel("继续拍摄")
-                    .position(x: min(max(27, returnButtonFrame.midX - origin.x), surface.size.width - 27),
-                              y: min(max(27, returnButtonFrame.midY - origin.y), surface.size.height - 27))
+                    .position(x: min(max(radius, returnButtonFrame.midX - origin.x), surface.size.width - radius),
+                              y: min(max(radius, returnButtonFrame.midY - origin.y), surface.size.height - radius))
                 }
             }
         }
@@ -270,7 +269,7 @@ private struct FilmTableCanvas: View {
                 }
                 .padding(.horizontal, TableLayout.endPadding)
                 .frame(height: geometry.height * row.scale)
-                .background(Color(white: 0.035))
+                .background(FilmLabDesign.Palette.filmBase)
                 .shadow(color: .black.opacity(0.16), radius: 3, x: 0, y: 2)
                 .overlay(alignment: .topLeading) {
                     if row.startsRoll, let roll = photos[strip.indices[0]].roll {
@@ -310,7 +309,7 @@ struct FilmStripCell: View {
     var body: some View {
         let geometry = FilmStripLayout.geometry(for: photo.filmFormat, framing: photo.framing)
         ZStack {
-            Color(white: 0.035)
+            FilmLabDesign.Palette.filmBase
             if let displayed = preview.map({ UIImage(cgImage: Self.apertureImage($0, photo: photo)) }) ?? image {
                 Image(uiImage: displayed).resizable().scaledToFill()
                     .frame(width: geometry.aperture.width, height: geometry.aperture.height)
@@ -322,11 +321,11 @@ struct FilmStripCell: View {
             Canvas { context, size in
                 if photo.filmFormat == .film135 {
                     for hole in FilmStripLayout.perforations(in: size, pixelsPerMillimeter: 4) {
-                        context.fill(Path(roundedRect: hole, cornerRadius: 1), with: .color(lightTableSurface))
+                        context.fill(Path(roundedRect: hole, cornerRadius: 1), with: .color(FilmLabDesign.Palette.lightTable))
                     }
                 }
                 let labelY: CGFloat = photo.filmFormat == .film135 ? 18 : 5.5
-                let ink = Color(red: 0.83, green: 0.59, blue: 0.22)
+                let ink = FilmLabDesign.Palette.rebateInk
                 let stock = (photo.roll?.stock ?? photo.recipe?.stock ?? "FILMLAB").uppercased()
                 context.draw(Text(stock).font(.system(size: 5, weight: .semibold, design: .monospaced)).foregroundColor(ink),
                              at: CGPoint(x: 5, y: labelY), anchor: .leading)
@@ -422,7 +421,7 @@ private struct FilmLoupe: View {
                                         height: (sourceRect?.midY ?? bounds.midY) - bounds.midY)
                     let travelsToSource = !reduceMotion && focusedID == initialID
                     ZStack {
-                        Color(white: 0.035)
+                        FilmLabDesign.Palette.filmBase
                         ForEach(Array(max(0, index - 1)...min(photos.count - 1, index + 1)), id: \.self) { neighbor in
                             let photo = photos[neighbor]
                             FilmStripCell(photo: photo, url: album.imageURL(photo), number: neighbor + 1,
@@ -435,11 +434,11 @@ private struct FilmLoupe: View {
                     .frame(width: stage.size.width, height: height)
                     .clipped()
                     .overlay {
-                        RoundedRectangle(cornerRadius: 14)
-                            .stroke(Color(white: 0.16), lineWidth: 6)
+                        RoundedRectangle(cornerRadius: FilmLabDesign.Control.loupeRadius)
+                            .stroke(FilmLabDesign.Palette.loupeRim, lineWidth: 6)
                             .shadow(color: .black.opacity(0.3), radius: 12, x: 0, y: 8)
                             .overlay {
-                                RoundedRectangle(cornerRadius: 14)
+                                RoundedRectangle(cornerRadius: FilmLabDesign.Control.loupeRadius)
                                     .inset(by: 3).stroke(.white.opacity(0.65), lineWidth: 1)
                             }
                             .frame(width: cellWidth + 10, height: height + 10)
@@ -465,7 +464,7 @@ private struct FilmLoupe: View {
                     .frame(maxHeight: .infinity)
                     .task {
                         await Task.yield()
-                        withAnimation(reduceMotion ? .easeOut(duration: 0.15) : .spring(response: 0.48, dampingFraction: 0.88)) {
+                        withAnimation(reduceMotion ? FilmLabDesign.Motion.control : FilmLabDesign.Motion.loupeEnter) {
                             expanded = true
                         }
                     }
@@ -484,10 +483,10 @@ private struct FilmLoupe: View {
                 .opacity(expanded ? 1 : 0)
             }
         }
-        .background(lightTableSurface.opacity(expanded ? 1 : 0).ignoresSafeArea())
+        .background(FilmLabDesign.Palette.lightTable.opacity(expanded ? 1 : 0).ignoresSafeArea())
         .contentShape(Rectangle())
         .environment(\.colorScheme, .light)
-        .tint(Color(white: 0.18))
+        .tint(FilmLabDesign.Palette.tableAccent)
         .statusBarHidden()
     }
 
@@ -501,7 +500,8 @@ private struct FilmLoupe: View {
             Image(systemName: previous ? "chevron.left" : "chevron.right")
                 .font(.system(size: 14, weight: .semibold))
                 .frame(width: 32, height: 32)
-                .background(.regularMaterial, in: Circle())
+                .foregroundStyle(FilmLabDesign.Palette.tableText)
+                .background(FilmLabDesign.Palette.tableControl, in: Circle())
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .contentShape(Rectangle())
         }
@@ -514,7 +514,7 @@ private struct FilmLoupe: View {
         closing = true
         // After advancing the film, fade the lifted loupe rather than shrinking into another frame's slot.
         let animation: Animation = reduceMotion || focusedID != initialID
-            ? .easeOut(duration: 0.18) : .spring(response: 0.4, dampingFraction: 0.9)
+            ? FilmLabDesign.Motion.fade : FilmLabDesign.Motion.loupeExit
         withAnimation(animation, completionCriteria: .removed) { expanded = false } completion: { close() }
     }
 }
@@ -552,7 +552,7 @@ private struct PhotoPrintControls: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
             if photo.canReprint {
-                Text("印相 \(appliedEV, specifier: "%+.1f") EV").font(.caption.monospacedDigit())
+                Text("印相 \(appliedEV, specifier: "%+.1f") EV").font(FilmLabDesign.Typography.readout)
                 if let previewEV, previewEV == printEV {
                     Text("印相预览 \(previewEV, specifier: "%+.1f") EV")
                         .font(.caption).foregroundStyle(.secondary)

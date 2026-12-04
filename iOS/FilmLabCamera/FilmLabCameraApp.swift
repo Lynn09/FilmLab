@@ -12,7 +12,7 @@ struct CameraScreen: View {
     @StateObject private var camera = CameraModel()
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var looks: [Look] = []
+    @State private var looks: [FilmLook] = []
     @State private var selection: UUID?
     @State private var exposure = 0.0
     @State private var showingExposure = false
@@ -36,7 +36,7 @@ struct CameraScreen: View {
     @State private var notice: String?
     @State private var showingSettings = false
     @AppStorage("filmFormat") private var format: FilmFormat = .film135
-    private let accent = Color(red: 0.92, green: 0.73, blue: 0.43)
+    private let accent = FilmLabDesign.Palette.cameraAccent
 
     var body: some View {
         NavigationStack {
@@ -46,7 +46,7 @@ struct CameraScreen: View {
                 }
                 VStack(spacing: 0) {
                     ZStack {
-                        reviewing ? lightTableSurface : Color(white: 0.035)
+                        reviewing ? FilmLabDesign.Palette.lightTable : FilmLabDesign.Palette.cameraSurface
                         if reviewing {
                             AlbumLightTable(album: camera.album, returnButtonFrame: albumButtonFrame) { setReviewing(false) }
                                 .transition(.opacity)
@@ -66,8 +66,8 @@ struct CameraScreen: View {
                 if !reviewing && frame.width > 0 { albumButtonFrame = frame }
             }
             .toolbar(.hidden, for: .navigationBar)
-            .background(reviewing ? lightTableSurface : Color(white: 0.035))
-            .tint(reviewing ? Color(white: 0.18) : accent)
+            .background(reviewing ? FilmLabDesign.Palette.lightTable : FilmLabDesign.Palette.cameraSurface)
+            .tint(reviewing ? FilmLabDesign.Palette.tableAccent : accent)
             .preferredColorScheme(.dark)
             .statusBarHidden(reviewing)
             .onAppear {
@@ -81,7 +81,7 @@ struct CameraScreen: View {
             .task(id: camera.archivedFrame) {
                 guard let frame = camera.archivedFrame else { return }
                 savedFrame = frame.frame
-                do { try await Task.sleep(for: .milliseconds(1000)) } catch { return }
+                do { try await Task.sleep(for: FilmLabDesign.Motion.insertFeedback) } catch { return }
                 savedFrame = nil
             }
             .onChange(of: format) { _, _ in updateLook() }
@@ -107,15 +107,9 @@ struct CameraScreen: View {
             }
             .fileImporter(isPresented: $importing, allowedContentTypes: [UTType(filenameExtension: "cube") ?? .plainText]) { result in
                 do {
-                    let url = try result.get(); let access = url.startAccessingSecurityScopedResource(); defer { if access { url.stopAccessingSecurityScopedResource() } }
-                    let data = try Data(contentsOf: url, options: .mappedIfSafe)
-                    guard data.count < 12_000_000, let text = String(data: data, encoding: .utf8) else { throw CubeError.invalid("请选择小于 12 MB 的文本 .cube 文件") }
-                    let cube = try CubeLUT(text: text)
-                    let directory = try lookDirectory()
-                    let destination = directory.appendingPathComponent(url.deletingPathExtension().lastPathComponent + "-" + UUID().uuidString.prefix(6) + ".cube")
-                    try data.write(to: destination, options: .atomic)
-                    let look = Look(name: destination.deletingPathExtension().lastPathComponent, cube: cube)
-                    looks.append(look); selection = look.id
+                    let look = try FilmLookLibrary.importLook(from: result.get())
+                    looks.append(look)
+                    selection = look.id
                 } catch { notice = error.localizedDescription }
             }
             .sheet(isPresented: $showingSettings) { cameraSettings }
@@ -127,13 +121,16 @@ struct CameraScreen: View {
         guard reviewing != showing else { return }
         showingExposure = false
         showingFocalDial = false
-        let animation: Animation = reduceMotion ? .easeOut(duration: 0.15) : .spring(response: 0.48, dampingFraction: 0.9)
+        let animation: Animation = reduceMotion ? FilmLabDesign.Motion.control : FilmLabDesign.Motion.stage
         withAnimation(animation) { reviewing = showing }
     }
 
     private var cameraHeader: some View {
-        HStack(spacing: 7) {
-            Text("FILMLAB").font(.system(size: 16, weight: .semibold, design: .monospaced)).tracking(3.6)
+        HStack(spacing: FilmLabDesign.Spacing.inline) {
+            Text("FILMLAB")
+                .font(FilmLabDesign.Typography.wordmark)
+                .tracking(FilmLabDesign.Typography.wordmarkTracking)
+                .foregroundStyle(FilmLabDesign.Palette.cameraText)
             Spacer()
             if camera.isSample {
                 Text("样张验证模式").font(.caption2).foregroundStyle(.secondary)
@@ -143,11 +140,11 @@ struct CameraScreen: View {
                 showingExposure.toggle()
             } label: {
                 Text("\(exposure, specifier: "%+.1f") EV")
-                    .font(.system(size: 11, weight: .semibold, design: .monospaced))
-                    .foregroundStyle(showingExposure || exposure != 0 ? accent : .white.opacity(0.82))
+                    .font(FilmLabDesign.Typography.readout)
+                    .foregroundStyle(showingExposure || exposure != 0 ? accent : FilmLabDesign.Palette.cameraSecondary)
                     .padding(.horizontal, 8).padding(.vertical, 5)
-                    .background(.white.opacity(0.09), in: Capsule())
-                    .frame(minHeight: 44)
+                    .background(FilmLabDesign.Palette.cameraPanel, in: Capsule())
+                    .frame(minHeight: FilmLabDesign.Control.minimumTarget)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -160,14 +157,14 @@ struct CameraScreen: View {
             } label: {
                 Image(systemName: "gearshape")
                     .font(.system(size: 18, weight: .medium))
-                    .frame(width: 44, height: 44)
+                    .frame(width: FilmLabDesign.Control.minimumTarget, height: FilmLabDesign.Control.minimumTarget)
                     .contentShape(Rectangle())
             }
             .accessibilityLabel("设置")
             .accessibilityIdentifier("camera-settings")
             .disabled(camera.busy)
         }
-        .padding(.horizontal, 18)
+        .padding(.horizontal, FilmLabDesign.Spacing.screenInset)
         .padding(.vertical, 3)
     }
 
@@ -273,7 +270,13 @@ struct CameraScreen: View {
                         showingFocalDial = false
                         camera.capture()
                     } label: {
-                        ZStack { Circle().stroke(.white, lineWidth: 3).frame(width: 74, height: 74); Circle().fill(camera.busy ? .gray : .white).frame(width: 60, height: 60); if camera.busy { ProgressView().tint(.black) } }
+                        ZStack {
+                            Circle().stroke(FilmLabDesign.Palette.cameraText, lineWidth: 3)
+                                .frame(width: FilmLabDesign.Control.shutterDiameter, height: FilmLabDesign.Control.shutterDiameter)
+                            Circle().fill(camera.busy ? FilmLabDesign.Palette.cameraSecondary : FilmLabDesign.Palette.cameraText)
+                                .frame(width: FilmLabDesign.Control.shutterCore, height: FilmLabDesign.Control.shutterCore)
+                            if camera.busy { ProgressView().tint(FilmLabDesign.Palette.cameraSurface) }
+                        }
                     }
                     .buttonStyle(ShutterButtonStyle())
                     .disabled(!camera.ready || camera.busy).accessibilityLabel("拍照")
@@ -284,7 +287,7 @@ struct CameraScreen: View {
                     } label: {
                         Image(systemName: "camera.filters")
                             .font(.title2)
-                            .frame(width: 54, height: 54)
+                            .frame(width: FilmLabDesign.Control.modeDiameter, height: FilmLabDesign.Control.modeDiameter)
                     }
                     .accessibilityLabel("选择滤镜")
                     .accessibilityValue(stockName)
@@ -295,7 +298,7 @@ struct CameraScreen: View {
     }
 
     private var rollReadout: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: FilmLabDesign.Spacing.inline) {
             Text(stockName).fontWeight(.medium).lineLimit(1).truncationMode(.middle)
             ZStack {
                 Rectangle().fill(.white.opacity(0.35)).frame(width: 1, height: 11)
@@ -308,14 +311,15 @@ struct CameraScreen: View {
             }
             .frame(width: 10)
             .accessibilityHidden(true)
-            Text(verbatim: frameNumberText).monospacedDigit().fixedSize()
+            Text(verbatim: frameNumberText).font(FilmLabDesign.Typography.readout).fixedSize()
                 .foregroundStyle(accent)
         }
-        .font(.caption)
-        .foregroundStyle(.white)
-        .padding(.horizontal, 12).padding(.vertical, 7)
-        .background(.black.opacity(0.74), in: Capsule())
-        .padding(.horizontal, 16)
+        .font(FilmLabDesign.Typography.label)
+        .foregroundStyle(FilmLabDesign.Palette.cameraText)
+        .padding(.horizontal, FilmLabDesign.Spacing.group)
+        .padding(.vertical, FilmLabDesign.Spacing.inline)
+        .background(FilmLabDesign.Palette.finderOverlay, in: Capsule())
+        .padding(.horizontal, FilmLabDesign.Spacing.screenInset)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("当前胶卷")
         .accessibilityValue("\(stockName)，下一张 \(frameNumberText)")
@@ -324,7 +328,7 @@ struct CameraScreen: View {
     }
 
     private var exposurePanel: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: FilmLabDesign.Spacing.group) {
             Text("胶片曝光")
                 .font(.caption.weight(.semibold))
                 .fixedSize()
@@ -332,17 +336,22 @@ struct CameraScreen: View {
                 .tint(accent).accessibilityLabel("曝光")
             Button("重置") { exposure = 0 }
                 .font(.caption.weight(.medium))
-                .frame(minHeight: 44)
+                .frame(minHeight: FilmLabDesign.Control.minimumTarget)
         }
-        .padding(.horizontal, 14).padding(.vertical, 4)
-        .background(.black.opacity(0.82), in: RoundedRectangle(cornerRadius: 16))
-        .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(.white.opacity(0.16)).allowsHitTesting(false) }
+        .padding(.horizontal, FilmLabDesign.Spacing.screenInset)
+        .padding(.vertical, FilmLabDesign.Spacing.compact)
+        .background(FilmLabDesign.Palette.finderOverlay, in: RoundedRectangle(cornerRadius: FilmLabDesign.Control.panelRadius))
+        .overlay {
+            RoundedRectangle(cornerRadius: FilmLabDesign.Control.panelRadius)
+                .strokeBorder(FilmLabDesign.Palette.cameraOutline)
+                .allowsHitTesting(false)
+        }
         .padding(.horizontal, 10)
     }
 
     private var lightTable: some View {
             ZStack {
-                Color(white: 0.035)
+                FilmLabDesign.Palette.cameraSurface
                 if let image = camera.preview {
                     GeometryReader { area in
                         let showsZoom = camera.ready && camera.message == nil
@@ -373,7 +382,7 @@ struct CameraScreen: View {
                     VStack(spacing: 8) {
                         Image(systemName: "camera.aperture").font(.title2)
                         Text("正在开启相机").font(.footnote)
-                    }.foregroundStyle(.white.opacity(0.75))
+                    }.foregroundStyle(FilmLabDesign.Palette.cameraSecondary)
                 }
                 if let message = camera.message {
                     VStack(spacing: 16) {
@@ -384,7 +393,7 @@ struct CameraScreen: View {
                             }
                         }
                         Button("重试") { camera.start() }
-                    }.padding(24).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12)).padding()
+                    }.padding(FilmLabDesign.Spacing.panelInset).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12)).padding()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -401,8 +410,8 @@ struct CameraScreen: View {
                     .overlay { Color.black.opacity(hit * (limitedMotion ? 0.25 : 0.62)) }
                     .scaleEffect(limitedMotion ? 1 : 1 - 0.012 * hit)
             } keyframes: { _ in
-                LinearKeyframe(1.0, duration: 0.035)
-                LinearKeyframe(0.0, duration: 0.16)
+                LinearKeyframe(1.0, duration: FilmLabDesign.Motion.shutterHit)
+                LinearKeyframe(0.0, duration: FilmLabDesign.Motion.shutterRelease)
             }
             .contentShape(Rectangle())
             .gesture(MagnifyGesture().onChanged { value in
@@ -432,7 +441,7 @@ struct CameraScreen: View {
                             Label("装入同款新卷", systemImage: "plus.circle").fontWeight(.medium)
                             Spacer()
                             Text("下一张 \(frameNumberText)")
-                                .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                                .font(FilmLabDesign.Typography.readout).foregroundStyle(.secondary)
                         }
                     }
                     .accessibilityLabel("装入同款新卷")
@@ -488,32 +497,17 @@ struct CameraScreen: View {
         .accessibilityLabel(name)
         .accessibilityAddTraits(id == selection ? .isSelected : [])
     }
-    private var selectedLook: Look? { looks.first(where: { $0.id == selection }) }
-    private var hasPrintVariants: Bool {
-        guard let name = selectedLook?.name else { return false }
-        return Bundle.main.url(forResource: name + "__print_+0.5", withExtension: "cube") != nil
-    }
+    private var selectedLook: FilmLook? { looks.first(where: { $0.id == selection }) }
     private func updateLook(newRoll: Bool = false) {
         let look = selectedLook
         camera.setLook(look?.cube, exposureEV: exposure,
                        frameStock: look?.name ?? "FILMLAB ORIGINAL",
-                       format: format, printStock: hasPrintVariants ? look?.name : nil,
+                       format: format, printStock: look?.supportsPrintExposure == true ? look?.name : nil,
                        printEV: 0, rollStock: look?.name, newRoll: newRoll)
-    }
-    private func lookDirectory() throws -> URL {
-        let url = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true).appendingPathComponent("Looks")
-        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
-        return url
     }
     private func loadLooks() {
         guard looks.isEmpty else { return }
-        var urls = Bundle.main.urls(forResourcesWithExtension: "cube", subdirectory: nil) ?? []
-        if let directory = try? lookDirectory(), let imported = try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) { urls += imported.filter { $0.pathExtension == "cube" } }
-        for url in urls.filter({ !$0.lastPathComponent.contains("__print_") }).sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
-            if let text = try? String(contentsOf: url, encoding: .utf8), let cube = try? CubeLUT(text: text) { looks.append(Look(name: url.deletingPathExtension().lastPathComponent, cube: cube)) }
-        }
-        let order = ["Portra 400", "Pro 400H", "Gold 200", "Ektar 100", "C200", "Vision3 500T"]
-        looks.sort { (order.firstIndex(of: $0.name) ?? Int.max) < (order.firstIndex(of: $1.name) ?? Int.max) }
+        looks = FilmLookLibrary.load()
         if let saved = camera.album.loadedRoll {
             format = saved.format
             selection = looks.first { $0.name == saved.stock }?.id
@@ -542,7 +536,7 @@ private struct ShutterButtonStyle: ButtonStyle {
         configuration.label
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.95 : 1)
             .opacity(configuration.isPressed ? 0.78 : 1)
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.09), value: configuration.isPressed)
+            .animation(reduceMotion ? nil : FilmLabDesign.Motion.press, value: configuration.isPressed)
     }
 }
 

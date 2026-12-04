@@ -12,7 +12,7 @@
 
 内置实验预设：Portra 400、Pro 400H、Gold 200、Ektar 100、C200、Vision3 500T。拍摄页的「换卷」旁显示当前胶片与下一张幅号。轻点后可装入同款新卷，也可直接选择其他胶片开卷。重启后接着上一卷拍摄。长按观片台上的一格可分享整卷接触印样，也可选帧导出。
 
-详见 [运行与验收](Docs/iPhone-MVP.md)、[验证记录](Docs/Validation.md)。
+详见 [运行与验收](Docs/iPhone-MVP.md)、[验证记录](Docs/Validation.md)和[设计 token](Docs/DesignTokens.md)。
 
 ## 共享核心
 
