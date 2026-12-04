@@ -12,6 +12,7 @@ struct AlbumButton: View {
             Image(systemName: "film").font(.title2)
                 .frame(width: FilmLabDesign.Control.modeDiameter, height: FilmLabDesign.Control.modeDiameter)
         }
+        .tint(FilmLabDesign.Palette.cameraText)
         .accessibilityLabel("观片台")
         .accessibilityValue("\(album.photos.count) 张")
     }

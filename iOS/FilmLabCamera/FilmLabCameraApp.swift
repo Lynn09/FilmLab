@@ -160,6 +160,7 @@ struct CameraScreen: View {
                     .frame(width: FilmLabDesign.Control.minimumTarget, height: FilmLabDesign.Control.minimumTarget)
                     .contentShape(Rectangle())
             }
+            .tint(FilmLabDesign.Palette.cameraText)
             .accessibilityLabel("设置")
             .accessibilityIdentifier("camera-settings")
             .disabled(camera.busy)
@@ -289,6 +290,7 @@ struct CameraScreen: View {
                             .font(.title2)
                             .frame(width: FilmLabDesign.Control.modeDiameter, height: FilmLabDesign.Control.modeDiameter)
                     }
+                    .tint(FilmLabDesign.Palette.cameraText)
                     .accessibilityLabel("选择滤镜")
                     .accessibilityValue(stockName)
                     .disabled(camera.busy)
