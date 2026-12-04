@@ -1,0 +1,9 @@
+{
+  "input_exposure_gain": 1.0,
+  "print_exposure_ev": 1.0,
+  "print_exposure_multiplier": 2.0,
+  "set_after_digest": true,
+  "film": "kodak_portra_400",
+  "paper": "kodak_portra_endura",
+  "qa": "Not run for custom print exposure pipeline; prior reports describe old bakes."
+}

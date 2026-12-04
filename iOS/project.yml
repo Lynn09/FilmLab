@@ -1,0 +1,50 @@
+name: FilmLabCamera
+options:
+  bundleIdPrefix: org.filmlab
+  deploymentTarget:
+    iOS: '17.0'
+packages:
+  FilmLab:
+    path: ..
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    TARGETED_DEVICE_FAMILY: '1'
+    CODE_SIGN_STYLE: Automatic
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  FilmLabCamera:
+    type: application
+    platform: iOS
+    sources: [FilmLabCamera]
+    dependencies:
+      - package: FilmLab
+        product: FilmLabCore
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: '0.1.0'
+        CURRENT_PROJECT_VERSION: '1'
+        PRODUCT_BUNDLE_IDENTIFIER: org.filmlab.camera.mvp
+        INFOPLIST_KEY_CFBundleDisplayName: FilmLab
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_NSCameraUsageDescription: 用相机实时预览胶片色彩并拍摄照片。
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: 把拍摄的成片自动存入 FilmLab 相册，并同步重新印相和删除。
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: 将你拍摄的胶片照片保存到系统相册。
+        INFOPLIST_KEY_UIRequiresFullScreen: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+  FilmLabCameraUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [FilmLabCameraUITests]
+    dependencies:
+      - target: FilmLabCamera
+schemes:
+  FilmLabCamera:
+    build:
+      targets:
+        FilmLabCamera: all
+    test:
+      targets: [FilmLabCameraUITests]

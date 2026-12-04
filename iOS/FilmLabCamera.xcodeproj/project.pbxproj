@@ -1,0 +1,636 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03C9BD93A65D8F1D2C0897FE /* FilmAlbum.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F0D3BC3C1E2DE81BD58C4F3 /* FilmAlbum.swift */; };
+		04128A75C96DB64165823AF0 /* C200.cube in Resources */ = {isa = PBXBuildFile; fileRef = 679DEF34F6713EC44106D4CC /* C200.cube */; };
+		1343544DA797E21D599D9463 /* Gold 200__print_-1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = E0FAEA236F0ABF5A04F2BFCE /* Gold 200__print_-1.0.cube */; };
+		1F64896923D878E1895C8B9F /* Ektar 100__print_-0.5.cube in Resources */ = {isa = PBXBuildFile; fileRef = 8D31372ECAD80F2B5F8F74E5 /* Ektar 100__print_-0.5.cube */; };
+		20004A0D72046F39B48502D5 /* Pro 400H__print_-1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = C41B801300F59C08312CEFBB /* Pro 400H__print_-1.0.cube */; };
+		20620A328C856F59142A4974 /* ZoomableFilmTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80CF231054C0997110CFD2A2 /* ZoomableFilmTable.swift */; };
+		213432C8970CEA358460F30C /* Vision3 500T__print_-0.5.cube in Resources */ = {isa = PBXBuildFile; fileRef = 93EBC6F8352D91BFED63035E /* Vision3 500T__print_-0.5.cube */; };
+		24D479198D4C2740DFED3D4A /* Vision3 500T__print_+0.5.cube in Resources */ = {isa = PBXBuildFile; fileRef = E995C78DAB2D9D31E6D00699 /* Vision3 500T__print_+0.5.cube */; };
+		26B9BA79FA185F1DA5DE8122 /* Vision3 500T__print_+1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = CB94E60165097F0A95B615DC /* Vision3 500T__print_+1.0.cube */; };
+		279F0031A090F837A248A1FE /* CameraFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E42D8EAC49BECA7BAB7BB8 /* CameraFlowTests.swift */; };
+		28098754BCD5591249D344B5 /* Portra 400__print_+0.5.cube in Resources */ = {isa = PBXBuildFile; fileRef = 726A01855AF96652347F8852 /* Portra 400__print_+0.5.cube */; };
+		293CF03B53F7450CCDF40AB6 /* SPEKTRAFILM_LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8D5B67D3FC5CCD8D018B904F /* SPEKTRAFILM_LICENSE.txt */; };
+		5745E73826994ED12B9220D9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 74AF0447EA1F417AA377EC92 /* PrivacyInfo.xcprivacy */; };
+		301961EAC0A548A8B8F9B218 /* Portra 400__print_+1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = 4EF890A22A8CF4B889820630 /* Portra 400__print_+1.0.cube */; };
+		31A65636164C10D79DE3C5D7 /* ContactSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC2DA0B6C866AA69F30D5362 /* ContactSheet.swift */; };
+		372D11DC094A61BF838DE252 /* Pro 400H__print_+1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = 91B083F66D6D09B6F268D404 /* Pro 400H__print_+1.0.cube */; };
+		3B19D0CBD8CFCF9997F8B8CF /* Gold 200__print_+1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = F6E370E198C9F35FDA780BFD /* Gold 200__print_+1.0.cube */; };
+		4B6C3BB32B0A0D0E0434F791 /* PrintPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2BC31AA4486878123DAA774 /* PrintPreview.swift */; };
+		52A7C0755EAD717FFCDC7630 /* Gold 200__print_-0.5.cube in Resources */ = {isa = PBXBuildFile; fileRef = 613B64ACC4D964907CA847A6 /* Gold 200__print_-0.5.cube */; };
+		5B7106751BF7400E300B3B29 /* Pro 400H__print_-0.5.cube in Resources */ = {isa = PBXBuildFile; fileRef = 4D40D150E387C02AEC6C57B0 /* Pro 400H__print_-0.5.cube */; };
+		5DB3F00A9492D22CC9148E22 /* Pro 400H.cube in Resources */ = {isa = PBXBuildFile; fileRef = CB4AB52D100CA979AA33CEB5 /* Pro 400H.cube */; };
+		6025F7908BD6013E4848588D /* Gold 200__print_+0.5.cube in Resources */ = {isa = PBXBuildFile; fileRef = F02005F5033ACE56CA370DB0 /* Gold 200__print_+0.5.cube */; };
+		659E12397D04E37E6FB5FBD3 /* AlbumLightTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4D6FD643347926CD9D590B3 /* AlbumLightTable.swift */; };
+		78DD826FA7F3888C0CB530C4 /* Vision3 500T.cube in Resources */ = {isa = PBXBuildFile; fileRef = 22BCD419657CC4E11DAE9E7F /* Vision3 500T.cube */; };
+		7DC53E0874A38C2A5E38F134 /* Ektar 100__print_+1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = EC2DE45465B7E1A1B245AA58 /* Ektar 100__print_+1.0.cube */; };
+		85E21F7608CD1AD6A0B87F8B /* C200__print_-0.5.cube in Resources */ = {isa = PBXBuildFile; fileRef = 21D9CB89287D91FDF08552AB /* C200__print_-0.5.cube */; };
+		9332A3514B154ACE43E58185 /* C200__print_+0.5.cube in Resources */ = {isa = PBXBuildFile; fileRef = 7CBD92C46277396C9746F153 /* C200__print_+0.5.cube */; };
+		937D19247D8666F780088818 /* Portra 400.cube in Resources */ = {isa = PBXBuildFile; fileRef = 6E7A460045219B2DB08226F5 /* Portra 400.cube */; };
+		989571F334BA7C2DA6410E4A /* CHANGELOG.txt in Resources */ = {isa = PBXBuildFile; fileRef = B9C74C804D82047B2CF863FC /* CHANGELOG.txt */; };
+		A13EA95B56CBD71FC71322C5 /* CameraZoomDial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C5F00AC3F7FD4E2074A7985 /* CameraZoomDial.swift */; };
+		A4FCE9038E1D491AF7AFFEF8 /* C200__print_+1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = 02BE3F22DD44D495F300847B /* C200__print_+1.0.cube */; };
+		B215FDFB8117B952DB52EB5C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9804E93181525FF50D9CE057 /* Assets.xcassets */; };
+		B4FEBE03C6B4F8736B4A1F58 /* FilmLabCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2D3822D292BD015033B8A6B0 /* FilmLabCore */; };
+		B9116340A5C52AD0020CCB6C /* Portra 400__print_-0.5.cube in Resources */ = {isa = PBXBuildFile; fileRef = 4F263A92983DB16E7B4DC9B9 /* Portra 400__print_-0.5.cube */; };
+		BCAA9BD8807C4AFE61FDE05B /* FilmLabCameraApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8BFAEEB9ABEDB7EEA15D2BF /* FilmLabCameraApp.swift */; };
+		BF2817B0D1B13E2249DB69FF /* C200__print_-1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = EEE92CF90274F4179F493543 /* C200__print_-1.0.cube */; };
+		C066190F16AFDD6A9A2A6B56 /* CameraModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37F8F61B377005C0986D50C1 /* CameraModel.swift */; };
+		C2B78CF9A725E9B2A96BDF82 /* Pro 400H__print_+0.5.cube in Resources */ = {isa = PBXBuildFile; fileRef = 3C082FECFF315AA798966E9F /* Pro 400H__print_+0.5.cube */; };
+		C9CDCE9CD6690825E6A84200 /* Gold 200.cube in Resources */ = {isa = PBXBuildFile; fileRef = ABC395ECCA5F14F7E63B1DB0 /* Gold 200.cube */; };
+		E129D269A64BC39ED109DF1F /* Ektar 100__print_-1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = D8C2297CC2B398EB28E56AEE /* Ektar 100__print_-1.0.cube */; };
+		ECEFF2E8588D7DF8D0DABE4A /* Vision3 500T__print_-1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = 148517E1346FFDD89B0B9F51 /* Vision3 500T__print_-1.0.cube */; };
+		ED455264EAFD319A8E4275D6 /* Ektar 100.cube in Resources */ = {isa = PBXBuildFile; fileRef = 6D6D17020E63A52624A72615 /* Ektar 100.cube */; };
+		F3BA0CBBB5D6DAC39DABF9C5 /* Ektar 100__print_+0.5.cube in Resources */ = {isa = PBXBuildFile; fileRef = 86D2755AA7E711BB99FFE757 /* Ektar 100__print_+0.5.cube */; };
+		FC019A51166BAFDF483D1C21 /* Portra 400__print_-1.0.cube in Resources */ = {isa = PBXBuildFile; fileRef = ED3CA42F3EEB1C0EA94AEBE5 /* Portra 400__print_-1.0.cube */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		FB8AC8728398025DDFA4C9A9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DB336B2AA4EE9BC7E41071C3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DD5E710E0C049269EFA9D6E4;
+			remoteInfo = FilmLabCamera;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		02BE3F22DD44D495F300847B /* C200__print_+1.0.cube */ = {isa = PBXFileReference; path = "C200__print_+1.0.cube"; sourceTree = "<group>"; };
+		10E42D8EAC49BECA7BAB7BB8 /* CameraFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraFlowTests.swift; sourceTree = "<group>"; };
+		148517E1346FFDD89B0B9F51 /* Vision3 500T__print_-1.0.cube */ = {isa = PBXFileReference; path = "Vision3 500T__print_-1.0.cube"; sourceTree = "<group>"; };
+		21D9CB89287D91FDF08552AB /* C200__print_-0.5.cube */ = {isa = PBXFileReference; path = "C200__print_-0.5.cube"; sourceTree = "<group>"; };
+		22BCD419657CC4E11DAE9E7F /* Vision3 500T.cube */ = {isa = PBXFileReference; path = "Vision3 500T.cube"; sourceTree = "<group>"; };
+		37F8F61B377005C0986D50C1 /* CameraModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraModel.swift; sourceTree = "<group>"; };
+		3C082FECFF315AA798966E9F /* Pro 400H__print_+0.5.cube */ = {isa = PBXFileReference; path = "Pro 400H__print_+0.5.cube"; sourceTree = "<group>"; };
+		4D40D150E387C02AEC6C57B0 /* Pro 400H__print_-0.5.cube */ = {isa = PBXFileReference; path = "Pro 400H__print_-0.5.cube"; sourceTree = "<group>"; };
+		4EF890A22A8CF4B889820630 /* Portra 400__print_+1.0.cube */ = {isa = PBXFileReference; path = "Portra 400__print_+1.0.cube"; sourceTree = "<group>"; };
+		4F263A92983DB16E7B4DC9B9 /* Portra 400__print_-0.5.cube */ = {isa = PBXFileReference; path = "Portra 400__print_-0.5.cube"; sourceTree = "<group>"; };
+		5C5F00AC3F7FD4E2074A7985 /* CameraZoomDial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraZoomDial.swift; sourceTree = "<group>"; };
+		613B64ACC4D964907CA847A6 /* Gold 200__print_-0.5.cube */ = {isa = PBXFileReference; path = "Gold 200__print_-0.5.cube"; sourceTree = "<group>"; };
+		679DEF34F6713EC44106D4CC /* C200.cube */ = {isa = PBXFileReference; path = C200.cube; sourceTree = "<group>"; };
+		6D6D17020E63A52624A72615 /* Ektar 100.cube */ = {isa = PBXFileReference; path = "Ektar 100.cube"; sourceTree = "<group>"; };
+		6E7A460045219B2DB08226F5 /* Portra 400.cube */ = {isa = PBXFileReference; path = "Portra 400.cube"; sourceTree = "<group>"; };
+		726A01855AF96652347F8852 /* Portra 400__print_+0.5.cube */ = {isa = PBXFileReference; path = "Portra 400__print_+0.5.cube"; sourceTree = "<group>"; };
+		7965C2E5AC0215FC83A27FA2 /* FilmLabCameraUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FilmLabCameraUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7CBD92C46277396C9746F153 /* C200__print_+0.5.cube */ = {isa = PBXFileReference; path = "C200__print_+0.5.cube"; sourceTree = "<group>"; };
+		7F0D3BC3C1E2DE81BD58C4F3 /* FilmAlbum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilmAlbum.swift; sourceTree = "<group>"; };
+		80CF231054C0997110CFD2A2 /* ZoomableFilmTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomableFilmTable.swift; sourceTree = "<group>"; };
+		86D2755AA7E711BB99FFE757 /* Ektar 100__print_+0.5.cube */ = {isa = PBXFileReference; path = "Ektar 100__print_+0.5.cube"; sourceTree = "<group>"; };
+		8D31372ECAD80F2B5F8F74E5 /* Ektar 100__print_-0.5.cube */ = {isa = PBXFileReference; path = "Ektar 100__print_-0.5.cube"; sourceTree = "<group>"; };
+		8D5B67D3FC5CCD8D018B904F /* SPEKTRAFILM_LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = SPEKTRAFILM_LICENSE.txt; sourceTree = "<group>"; };
+		74AF0447EA1F417AA377EC92 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		91B083F66D6D09B6F268D404 /* Pro 400H__print_+1.0.cube */ = {isa = PBXFileReference; path = "Pro 400H__print_+1.0.cube"; sourceTree = "<group>"; };
+		93EBC6F8352D91BFED63035E /* Vision3 500T__print_-0.5.cube */ = {isa = PBXFileReference; path = "Vision3 500T__print_-0.5.cube"; sourceTree = "<group>"; };
+		9804E93181525FF50D9CE057 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A114E68B29C757312248101B /* FilmLabCamera.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FilmLabCamera.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2BC31AA4486878123DAA774 /* PrintPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintPreview.swift; sourceTree = "<group>"; };
+		ABC395ECCA5F14F7E63B1DB0 /* Gold 200.cube */ = {isa = PBXFileReference; path = "Gold 200.cube"; sourceTree = "<group>"; };
+		AC8B954F0C38D3B6504265C1 /* FilmLab */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FilmLab; path = ..; sourceTree = SOURCE_ROOT; };
+		B9C74C804D82047B2CF863FC /* CHANGELOG.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CHANGELOG.txt; sourceTree = "<group>"; };
+		BC2DA0B6C866AA69F30D5362 /* ContactSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactSheet.swift; sourceTree = "<group>"; };
+		C41B801300F59C08312CEFBB /* Pro 400H__print_-1.0.cube */ = {isa = PBXFileReference; path = "Pro 400H__print_-1.0.cube"; sourceTree = "<group>"; };
+		C4D6FD643347926CD9D590B3 /* AlbumLightTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumLightTable.swift; sourceTree = "<group>"; };
+		CB4AB52D100CA979AA33CEB5 /* Pro 400H.cube */ = {isa = PBXFileReference; path = "Pro 400H.cube"; sourceTree = "<group>"; };
+		CB94E60165097F0A95B615DC /* Vision3 500T__print_+1.0.cube */ = {isa = PBXFileReference; path = "Vision3 500T__print_+1.0.cube"; sourceTree = "<group>"; };
+		D8BFAEEB9ABEDB7EEA15D2BF /* FilmLabCameraApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilmLabCameraApp.swift; sourceTree = "<group>"; };
+		D8C2297CC2B398EB28E56AEE /* Ektar 100__print_-1.0.cube */ = {isa = PBXFileReference; path = "Ektar 100__print_-1.0.cube"; sourceTree = "<group>"; };
+		E0FAEA236F0ABF5A04F2BFCE /* Gold 200__print_-1.0.cube */ = {isa = PBXFileReference; path = "Gold 200__print_-1.0.cube"; sourceTree = "<group>"; };
+		E995C78DAB2D9D31E6D00699 /* Vision3 500T__print_+0.5.cube */ = {isa = PBXFileReference; path = "Vision3 500T__print_+0.5.cube"; sourceTree = "<group>"; };
+		EC2DE45465B7E1A1B245AA58 /* Ektar 100__print_+1.0.cube */ = {isa = PBXFileReference; path = "Ektar 100__print_+1.0.cube"; sourceTree = "<group>"; };
+		ED3CA42F3EEB1C0EA94AEBE5 /* Portra 400__print_-1.0.cube */ = {isa = PBXFileReference; path = "Portra 400__print_-1.0.cube"; sourceTree = "<group>"; };
+		EEE92CF90274F4179F493543 /* C200__print_-1.0.cube */ = {isa = PBXFileReference; path = "C200__print_-1.0.cube"; sourceTree = "<group>"; };
+		F02005F5033ACE56CA370DB0 /* Gold 200__print_+0.5.cube */ = {isa = PBXFileReference; path = "Gold 200__print_+0.5.cube"; sourceTree = "<group>"; };
+		F6E370E198C9F35FDA780BFD /* Gold 200__print_+1.0.cube */ = {isa = PBXFileReference; path = "Gold 200__print_+1.0.cube"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4AD995EAEFA6037DEE1BF6C1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B4FEBE03C6B4F8736B4A1F58 /* FilmLabCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		111EA36D33F8058E156DFCC2 /* FilmLabCameraUITests */ = {
+			isa = PBXGroup;
+			children = (
+				10E42D8EAC49BECA7BAB7BB8 /* CameraFlowTests.swift */,
+			);
+			path = FilmLabCameraUITests;
+			sourceTree = "<group>";
+		};
+		606BFA1F1619F97066D1515E /* FilmLabCamera */ = {
+			isa = PBXGroup;
+			children = (
+				C4D6FD643347926CD9D590B3 /* AlbumLightTable.swift */,
+				9804E93181525FF50D9CE057 /* Assets.xcassets */,
+				37F8F61B377005C0986D50C1 /* CameraModel.swift */,
+				5C5F00AC3F7FD4E2074A7985 /* CameraZoomDial.swift */,
+				BC2DA0B6C866AA69F30D5362 /* ContactSheet.swift */,
+				7F0D3BC3C1E2DE81BD58C4F3 /* FilmAlbum.swift */,
+				D8BFAEEB9ABEDB7EEA15D2BF /* FilmLabCameraApp.swift */,
+				A2BC31AA4486878123DAA774 /* PrintPreview.swift */,
+				80CF231054C0997110CFD2A2 /* ZoomableFilmTable.swift */,
+				65FE64FA092B3E45FBD560BB /* Resources */,
+			);
+			path = FilmLabCamera;
+			sourceTree = "<group>";
+		};
+		65FE64FA092B3E45FBD560BB /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				21D9CB89287D91FDF08552AB /* C200__print_-0.5.cube */,
+				EEE92CF90274F4179F493543 /* C200__print_-1.0.cube */,
+				7CBD92C46277396C9746F153 /* C200__print_+0.5.cube */,
+				02BE3F22DD44D495F300847B /* C200__print_+1.0.cube */,
+				679DEF34F6713EC44106D4CC /* C200.cube */,
+				B9C74C804D82047B2CF863FC /* CHANGELOG.txt */,
+				8D31372ECAD80F2B5F8F74E5 /* Ektar 100__print_-0.5.cube */,
+				D8C2297CC2B398EB28E56AEE /* Ektar 100__print_-1.0.cube */,
+				86D2755AA7E711BB99FFE757 /* Ektar 100__print_+0.5.cube */,
+				EC2DE45465B7E1A1B245AA58 /* Ektar 100__print_+1.0.cube */,
+				6D6D17020E63A52624A72615 /* Ektar 100.cube */,
+				613B64ACC4D964907CA847A6 /* Gold 200__print_-0.5.cube */,
+				E0FAEA236F0ABF5A04F2BFCE /* Gold 200__print_-1.0.cube */,
+				F02005F5033ACE56CA370DB0 /* Gold 200__print_+0.5.cube */,
+				F6E370E198C9F35FDA780BFD /* Gold 200__print_+1.0.cube */,
+				ABC395ECCA5F14F7E63B1DB0 /* Gold 200.cube */,
+				4F263A92983DB16E7B4DC9B9 /* Portra 400__print_-0.5.cube */,
+				ED3CA42F3EEB1C0EA94AEBE5 /* Portra 400__print_-1.0.cube */,
+				726A01855AF96652347F8852 /* Portra 400__print_+0.5.cube */,
+				4EF890A22A8CF4B889820630 /* Portra 400__print_+1.0.cube */,
+				6E7A460045219B2DB08226F5 /* Portra 400.cube */,
+				4D40D150E387C02AEC6C57B0 /* Pro 400H__print_-0.5.cube */,
+				C41B801300F59C08312CEFBB /* Pro 400H__print_-1.0.cube */,
+				3C082FECFF315AA798966E9F /* Pro 400H__print_+0.5.cube */,
+				91B083F66D6D09B6F268D404 /* Pro 400H__print_+1.0.cube */,
+				CB4AB52D100CA979AA33CEB5 /* Pro 400H.cube */,
+				8D5B67D3FC5CCD8D018B904F /* SPEKTRAFILM_LICENSE.txt */,
+				74AF0447EA1F417AA377EC92 /* PrivacyInfo.xcprivacy */,
+				93EBC6F8352D91BFED63035E /* Vision3 500T__print_-0.5.cube */,
+				148517E1346FFDD89B0B9F51 /* Vision3 500T__print_-1.0.cube */,
+				E995C78DAB2D9D31E6D00699 /* Vision3 500T__print_+0.5.cube */,
+				CB94E60165097F0A95B615DC /* Vision3 500T__print_+1.0.cube */,
+				22BCD419657CC4E11DAE9E7F /* Vision3 500T.cube */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		75D80D342F4CE7C4618F5279 = {
+			isa = PBXGroup;
+			children = (
+				606BFA1F1619F97066D1515E /* FilmLabCamera */,
+				111EA36D33F8058E156DFCC2 /* FilmLabCameraUITests */,
+				7E9477CD8E0A5F8FD8A99A34 /* Packages */,
+				828AC43A58E166DF5BA4A3F0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7E9477CD8E0A5F8FD8A99A34 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				AC8B954F0C38D3B6504265C1 /* FilmLab */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		828AC43A58E166DF5BA4A3F0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A114E68B29C757312248101B /* FilmLabCamera.app */,
+				7965C2E5AC0215FC83A27FA2 /* FilmLabCameraUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5CDFE09132590A63C392417E /* FilmLabCameraUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6ED359BEEE3542330722F793 /* Build configuration list for PBXNativeTarget "FilmLabCameraUITests" */;
+			buildPhases = (
+				39FB5136FAF3555D36C382C0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				09EF3E30E058F993BE967053 /* PBXTargetDependency */,
+			);
+			name = FilmLabCameraUITests;
+			packageProductDependencies = (
+			);
+			productName = FilmLabCameraUITests;
+			productReference = 7965C2E5AC0215FC83A27FA2 /* FilmLabCameraUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		DD5E710E0C049269EFA9D6E4 /* FilmLabCamera */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 15C62AFA10DE2D8E87D05E41 /* Build configuration list for PBXNativeTarget "FilmLabCamera" */;
+			buildPhases = (
+				AB9804B94694EDE0EC155391 /* Sources */,
+				B0CD065BC940901B86311900 /* Resources */,
+				4AD995EAEFA6037DEE1BF6C1 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FilmLabCamera;
+			packageProductDependencies = (
+				2D3822D292BD015033B8A6B0 /* FilmLabCore */,
+			);
+			productName = FilmLabCamera;
+			productReference = A114E68B29C757312248101B /* FilmLabCamera.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DB336B2AA4EE9BC7E41071C3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					5CDFE09132590A63C392417E = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = DD5E710E0C049269EFA9D6E4;
+					};
+					DD5E710E0C049269EFA9D6E4 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 88E4139F6541F211061B6FE9 /* Build configuration list for PBXProject "FilmLabCamera" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 75D80D342F4CE7C4618F5279;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8E1F4A58D2E28C49DEA52F6F /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 828AC43A58E166DF5BA4A3F0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DD5E710E0C049269EFA9D6E4 /* FilmLabCamera */,
+				5CDFE09132590A63C392417E /* FilmLabCameraUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B0CD065BC940901B86311900 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B215FDFB8117B952DB52EB5C /* Assets.xcassets in Resources */,
+				04128A75C96DB64165823AF0 /* C200.cube in Resources */,
+				9332A3514B154ACE43E58185 /* C200__print_+0.5.cube in Resources */,
+				A4FCE9038E1D491AF7AFFEF8 /* C200__print_+1.0.cube in Resources */,
+				85E21F7608CD1AD6A0B87F8B /* C200__print_-0.5.cube in Resources */,
+				BF2817B0D1B13E2249DB69FF /* C200__print_-1.0.cube in Resources */,
+				989571F334BA7C2DA6410E4A /* CHANGELOG.txt in Resources */,
+				ED455264EAFD319A8E4275D6 /* Ektar 100.cube in Resources */,
+				F3BA0CBBB5D6DAC39DABF9C5 /* Ektar 100__print_+0.5.cube in Resources */,
+				7DC53E0874A38C2A5E38F134 /* Ektar 100__print_+1.0.cube in Resources */,
+				1F64896923D878E1895C8B9F /* Ektar 100__print_-0.5.cube in Resources */,
+				E129D269A64BC39ED109DF1F /* Ektar 100__print_-1.0.cube in Resources */,
+				C9CDCE9CD6690825E6A84200 /* Gold 200.cube in Resources */,
+				6025F7908BD6013E4848588D /* Gold 200__print_+0.5.cube in Resources */,
+				3B19D0CBD8CFCF9997F8B8CF /* Gold 200__print_+1.0.cube in Resources */,
+				52A7C0755EAD717FFCDC7630 /* Gold 200__print_-0.5.cube in Resources */,
+				1343544DA797E21D599D9463 /* Gold 200__print_-1.0.cube in Resources */,
+				937D19247D8666F780088818 /* Portra 400.cube in Resources */,
+				28098754BCD5591249D344B5 /* Portra 400__print_+0.5.cube in Resources */,
+				301961EAC0A548A8B8F9B218 /* Portra 400__print_+1.0.cube in Resources */,
+				B9116340A5C52AD0020CCB6C /* Portra 400__print_-0.5.cube in Resources */,
+				FC019A51166BAFDF483D1C21 /* Portra 400__print_-1.0.cube in Resources */,
+				5DB3F00A9492D22CC9148E22 /* Pro 400H.cube in Resources */,
+				C2B78CF9A725E9B2A96BDF82 /* Pro 400H__print_+0.5.cube in Resources */,
+				372D11DC094A61BF838DE252 /* Pro 400H__print_+1.0.cube in Resources */,
+				5B7106751BF7400E300B3B29 /* Pro 400H__print_-0.5.cube in Resources */,
+				20004A0D72046F39B48502D5 /* Pro 400H__print_-1.0.cube in Resources */,
+				293CF03B53F7450CCDF40AB6 /* SPEKTRAFILM_LICENSE.txt in Resources */,
+				5745E73826994ED12B9220D9 /* PrivacyInfo.xcprivacy in Resources */,
+				78DD826FA7F3888C0CB530C4 /* Vision3 500T.cube in Resources */,
+				24D479198D4C2740DFED3D4A /* Vision3 500T__print_+0.5.cube in Resources */,
+				26B9BA79FA185F1DA5DE8122 /* Vision3 500T__print_+1.0.cube in Resources */,
+				213432C8970CEA358460F30C /* Vision3 500T__print_-0.5.cube in Resources */,
+				ECEFF2E8588D7DF8D0DABE4A /* Vision3 500T__print_-1.0.cube in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		39FB5136FAF3555D36C382C0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				279F0031A090F837A248A1FE /* CameraFlowTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB9804B94694EDE0EC155391 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				659E12397D04E37E6FB5FBD3 /* AlbumLightTable.swift in Sources */,
+				C066190F16AFDD6A9A2A6B56 /* CameraModel.swift in Sources */,
+				A13EA95B56CBD71FC71322C5 /* CameraZoomDial.swift in Sources */,
+				31A65636164C10D79DE3C5D7 /* ContactSheet.swift in Sources */,
+				03C9BD93A65D8F1D2C0897FE /* FilmAlbum.swift in Sources */,
+				BCAA9BD8807C4AFE61FDE05B /* FilmLabCameraApp.swift in Sources */,
+				4B6C3BB32B0A0D0E0434F791 /* PrintPreview.swift in Sources */,
+				20620A328C856F59142A4974 /* ZoomableFilmTable.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		09EF3E30E058F993BE967053 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DD5E710E0C049269EFA9D6E4 /* FilmLabCamera */;
+			targetProxy = FB8AC8728398025DDFA4C9A9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		387267A05523447A4B23D741 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		4DFCA4E95CD5A04AE8D80171 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		9AD1EEAFBF2F696E848280CE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.filmlab.FilmLabCameraUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FilmLabCamera;
+			};
+			name = Release;
+		};
+		C748FFB39A1D7B66FE2F6127 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_KEY_CFBundleDisplayName = FilmLab;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "用相机实时预览胶片色彩并拍摄照片。";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "将你拍摄的胶片照片保存到系统相册。";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "把拍摄的成片自动存入 FilmLab 相册，并同步重新印相和删除。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.filmlab.camera.mvp;
+				MARKETING_VERSION = 0.1.0;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		DA2E676B0ECDC7405A4B1268 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.filmlab.FilmLabCameraUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FilmLabCamera;
+			};
+			name = Debug;
+		};
+		FA6704AD6DC92451BFFF4A38 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_KEY_CFBundleDisplayName = FilmLab;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "用相机实时预览胶片色彩并拍摄照片。";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "将你拍摄的胶片照片保存到系统相册。";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "把拍摄的成片自动存入 FilmLab 相册，并同步重新印相和删除。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.filmlab.camera.mvp;
+				MARKETING_VERSION = 0.1.0;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		15C62AFA10DE2D8E87D05E41 /* Build configuration list for PBXNativeTarget "FilmLabCamera" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FA6704AD6DC92451BFFF4A38 /* Debug */,
+				C748FFB39A1D7B66FE2F6127 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6ED359BEEE3542330722F793 /* Build configuration list for PBXNativeTarget "FilmLabCameraUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA2E676B0ECDC7405A4B1268 /* Debug */,
+				9AD1EEAFBF2F696E848280CE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		88E4139F6541F211061B6FE9 /* Build configuration list for PBXProject "FilmLabCamera" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4DFCA4E95CD5A04AE8D80171 /* Debug */,
+				387267A05523447A4B23D741 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		8E1F4A58D2E28C49DEA52F6F /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2D3822D292BD015033B8A6B0 /* FilmLabCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FilmLabCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = DB336B2AA4EE9BC7E41071C3 /* Project object */;
+}

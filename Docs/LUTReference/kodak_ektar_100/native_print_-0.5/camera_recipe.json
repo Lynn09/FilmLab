@@ -1,0 +1,9 @@
+{
+  "input_exposure_gain": 1.0,
+  "print_exposure_ev": -0.5,
+  "print_exposure_multiplier": 0.7071067811865476,
+  "set_after_digest": true,
+  "film": "kodak_ektar_100",
+  "paper": "kodak_portra_endura",
+  "qa": "Not run for custom print exposure pipeline; prior reports describe old bakes."
+}

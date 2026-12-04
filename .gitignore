@@ -1,0 +1,12 @@
+.build/
+.swiftpm/
+.DS_Store
+DerivedData/
+*.xcuserstate
+
+__pycache__/
+*.pyc
+
+# Local Xcode project copy and user settings
+/iOS/FilmLabCamera 2.xcodeproj/
+xcuserdata/
